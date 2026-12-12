@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Queen Bee Committee Report</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4l40 23v46L50 96 10 73V27z' fill='%235f7458'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23e5a823'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;700&display=swap">
+<style>
+/* Garden Party report: summary first, then agreed choices with photos, then who's doing what. */
+:root{
+  --ivory:#fbfaf4; --paper:#ffffff; --sage:#5f7458; --sage-soft:#dfe6d6; --sage-faint:#eef1e7;
+  --honey:#e5a823; --honey-soft:#f6e7bf; --ink:#2b3027; --muted:#66705f; --line:#e3e6d8; --red:#b3261e; --red-soft:#fdf1ef;
+  --f-disp:"Fraunces",Georgia,"Times New Roman",serif; --f-body:"Karla",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.5 var(--f-body);position:relative}
+[hidden]{display:none!important}
+img{max-width:100%}
+.in{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-disp);font-weight:400;text-wrap:balance;margin:0}
+.eyebrow{font:700 12px/1.3 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+.muted{color:var(--muted)}
+a{color:var(--sage)}
+:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+
+.hero{background:var(--sage-soft);text-align:center;padding-block:calc(env(safe-area-inset-top,0px) + 42px) 36px}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.02;margin:6px 0 10px}
+.hero h1 em{color:var(--sage)}
+.hero p{margin:0 auto;max-width:60ch;color:var(--muted)}
+.done{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.done span{background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px}
+.done span.ok{background:var(--honey);color:#2b2005}
+
+main{display:grid;gap:44px;padding-block:32px 64px;position:relative;z-index:2}
+.bee-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bee{position:absolute;display:block;opacity:.92;transform:rotate(var(--tilt)) scaleX(var(--flip));animation:bob 5s ease-in-out infinite}
+.bee svg{display:block;width:100%;height:auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--tilt)) scaleX(var(--flip))}50%{transform:translateY(-9px) rotate(calc(var(--tilt) + 6deg)) scaleX(var(--flip))}}
+article.cat{position:relative}
+.bee.perch{width:34px;top:-20px;right:22px;left:auto;z-index:3}
+@media (prefers-reduced-motion:reduce){.bee{animation:none}}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.tile b{display:block;font:400 40px/1.05 var(--f-disp);font-variant-numeric:tabular-nums}
+.tile span{font-size:14.5px;color:var(--muted)}
+.tile.gold{background:var(--honey);border-color:transparent}.tile.gold span{color:#3b2c06}
+.tile.honey{background:var(--honey-soft);border-color:transparent}
+
+.part-head{display:grid;gap:6px;max-width:72ch}
+.part-head h2{font-size:clamp(32px,4.6vw,44px);line-height:1.05}
+.part-head p{margin:0;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:14px}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.b3{background:var(--honey);color:#2b2005}.b2{background:var(--sage);color:#fff}.b1{background:var(--sage-faint);color:var(--muted)}
+.bred{background:var(--red-soft);color:var(--red)}.bamber{background:var(--honey-soft);color:#7a5a12}
+
+.chapter{display:grid;gap:16px}
+.chapter > h3{font-size:28px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.cats{grid-template-columns:1fr}}
+.cat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:12px;align-content:start;min-width:0}
+.cat h4{font-size:21px;line-height:1.2}
+.num{display:inline-block;font:700 12.5px/1 var(--f-body);color:var(--sage);background:var(--sage-faint);border-radius:999px;padding:5px 8px;margin-right:8px;vertical-align:3px}
+.wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.win{display:grid;gap:6px;align-content:start}
+.win .ph{aspect-ratio:1/1;border-radius:999px 999px 12px 12px;overflow:hidden;background:var(--sage-faint)}
+.win .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.win .sw{display:flex;height:48px;border-radius:999px 999px 10px 10px;overflow:hidden;border:1px solid var(--line)}
+.win .sw i{flex:1}
+.win .lab{font-size:14.5px;line-height:1.3}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.list li:last-child{border-bottom:0;padding-bottom:0}
+.also{font-size:13.5px;color:var(--muted);margin:0}
+.also b{color:var(--ink);font-weight:700}
+.flag{background:var(--red-soft);color:var(--red);border-radius:12px;padding:8px 12px;font-size:14.5px;font-weight:700;margin:0}
+
+.groups{display:grid;gap:16px}
+.vgroup{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px 20px 12px}
+.vgroup h4{font-size:21px;padding:12px 0 6px}
+.vrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:11px 0;border-top:1px dashed #d3dac8}
+.vrow:first-of-type{border-top:0}
+.vrow .t{font-size:15.5px;font-weight:700}
+.vrow .t small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.p{font-size:13.5px;border-radius:999px;padding:4px 11px;font-weight:700}
+.p.lead{background:var(--honey);color:#2b2005}
+.p.help{background:var(--sage-faint);color:var(--ink);font-weight:500}
+@media (max-width:700px){.vrow{grid-template-columns:1fr;gap:6px}}
+
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.people{grid-template-columns:1fr}}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.person h4{font-size:24px}
+.person .count{font-size:14px;color:var(--muted)}
+.person ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14.5px}
+
+.discuss{background:var(--honey-soft);border-radius:18px;padding:22px 24px;display:grid;gap:12px}
+.discuss h2{font-size:30px}
+.discuss ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.quotes{display:grid;gap:12px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.quote b{font-family:var(--f-disp);font-weight:400;font-size:20px;display:block;margin-bottom:4px}
+.quote p{margin:0;white-space:pre-wrap}
+.loading{text-align:center;padding:40px 0;color:var(--muted)}
+/* ---------- Print: letter pages, colors kept, nothing split across pages ---------- */
+@page{size:letter;margin:0.45in 0.45in 0.5in}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff;font-size:12.5px}
+  .bee-layer,.bee,.screen-only{display:none!important}
+  .in{max-width:none;padding-left:0;padding-right:0}
+  .hero{padding:22px 0 18px;border-radius:14px}
+  .hero h1{font-size:40px}
+  main{gap:22px;padding:16px 0 0}
+  .tiles{grid-template-columns:repeat(4,1fr);gap:8px}
+  .tile{padding:10px 12px}.tile b{font-size:28px}
+  .part-head h2{font-size:28px}
+  .cats{display:block;column-count:2;column-gap:10px}
+  .cats > .cat{display:grid;width:100%;margin:0 0 10px}
+  .people{grid-template-columns:repeat(3,1fr);gap:10px}
+  .vrow{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}
+  .chapter{gap:10px}.chapter > h3{font-size:22px}
+  .cat{padding:12px 14px;gap:8px}.cat h4{font-size:17px}
+  .wins{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
+  .win .lab{font-size:12px}
+  .vgroup{padding:4px 14px 8px}.vgroup h4{font-size:17px;padding:8px 0 4px}.vrow{padding:7px 0}
+  .tile,.cat,.person,.vgroup,.vrow,.quote,.discuss,.win,.list li{break-inside:avoid}
+  .chapter > h3,.part-head,.vgroup h4{break-after:avoid}
+  #part2{break-before:page}
+  .groups{display:block}
+  .vgroup{margin-bottom:10px}
+  footer{display:none}
+}
+footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));background:var(--sage-soft);font:italic 400 18px var(--f-disp);color:var(--sage);position:relative;z-index:2}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="eyebrow">Eastpointe 9-Hole Ladies Invitational · Committee report</div>
+    <h1>The <em>Hive</em> Has Spoken</h1>
+    <p>What Athena, Beth and Lynnie chose for the Queen Bee Invitational, and who's planning what. Thursday, February 4, 2027.</p>
+    <div class="done" id="done"></div>
+    <p class="screen-only" style="margin-top:14px"><button type="button" onclick="window.print()" style="font:700 15px var(--f-body);border:1.5px solid var(--sage);background:var(--paper);color:var(--sage);border-radius:999px;padding:8px 18px;cursor:pointer">🖨 Print or save as PDF</button></p>
+  </div>
+</header>
+
+<main class="in">
+  <p class="loading" id="loading">Gathering the hive's answers…</p>
+  <section class="tiles" id="tiles" hidden></section>
+
+  <section class="discuss" id="discuss" hidden aria-labelledby="dTitle">
+    <h2 id="dTitle">For our next meeting</h2>
+    <div id="discussBody"></div>
+  </section>
+
+  <section id="part1" hidden style="display:grid;gap:26px">
+    <div class="part-head">
+      <div class="eyebrow">Part 1</div>
+      <h2>The look we agreed on</h2>
+      <p>For each section, the choices two or more of us picked. Choices picked by one person are listed underneath.</p>
+      <div class="legend"><span class="badge b3">★ All three</span><span class="badge b2">Two of three</span><span class="badge bred">No agreement yet</span></div>
+    </div>
+    <div id="chapters" style="display:grid;gap:34px"></div>
+  </section>
+
+  <section id="part2" hidden style="display:grid;gap:22px">
+    <div class="part-head">
+      <div class="eyebrow">Part 2</div>
+      <h2>Who's planning what</h2>
+      <p>Volunteer offers, to be discussed and confirmed at our next meeting.</p>
+      <div class="legend"><span class="p lead">Lead</span><span class="p help">Help</span><span class="badge bred">Needs a lead</span><span class="badge bamber">Two or more leads</span></div>
+    </div>
+    <div class="people" id="people"></div>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section id="notes" hidden style="display:grid;gap:16px">
+    <div class="part-head"><div class="eyebrow">In our own words</div><h2>Comments</h2></div>
+    <div class="quotes" id="quotes"></div>
+  </section>
+
+  <p class="muted screen-only" style="text-align:center;margin:0">This report updates automatically from the survey. <a href="./">Back to the survey</a></p>
+</main>
+<footer>Good friends · Great golf · Sweet memories</footer>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const V = window.VOTERS, CATS = window.CATEGORIES, CH = window.CHAPTERS;
+  const NUM = (() => { let n = 0, sub = 0; const m = {}; CATS.forEach((c) => { if (c.sub) { sub++; m[c.id] = n + String.fromCharCode(97 + sub); } else { n++; sub = 0; m[c.id] = n; } }); return m; })();
+  const ITEMS = window.VOLUNTEER.flatMap((g) => g.items.map((x) => ({ ...x, group: g.group })));
+  const names = (arr) => arr.length === 3 ? "All three" : arr.join(" & ");
+
+  async function go() {
+    let all;
+    try { all = await (await fetch("/api/ballots", { cache: "no-store" })).json(); }
+    catch { $("loading").textContent = "Couldn't load the answers. Please refresh the page."; return; }
+    const b = (n) => all[n] || { votes: {}, roles: {}, note: "" };
+
+    $("done").innerHTML = V.map((n) => { const ok = b(n).voteDone && b(n).roleDone; return `<span class="${ok ? "ok" : ""}">${ok ? "✓ " : ""}${n}${ok ? "" : " · in progress"}</span>`; }).join("");
+
+    // ---- Part 1 tallies
+    const rows = CATS.map((c) => {
+      const opts = c.opts.map((o, i) => ({ o, i, who: V.filter((n) => b(n).votes[c.id + "-" + i]) }));
+      return { c, wins: opts.filter((x) => x.who.length >= 2).sort((a, z) => z.who.length - a.who.length), singles: opts.filter((x) => x.who.length === 1) };
+    });
+    const allThree = rows.reduce((a, r) => a + r.wins.filter((w) => w.who.length === 3).length, 0);
+    const two = rows.reduce((a, r) => a + r.wins.filter((w) => w.who.length === 2).length, 0);
+    const noAgree = rows.filter((r) => !r.wins.length);
+
+    // ---- Part 2 tallies
+    const vol = ITEMS.map((x) => ({ x, lead: V.filter((n) => b(n).roles[x.key] === "Lead"), help: V.filter((n) => b(n).roles[x.key] === "Help") }));
+    const needLead = vol.filter((v) => !v.lead.length), multi = vol.filter((v) => v.lead.length > 1);
+
+    $("tiles").innerHTML = `
+      <div class="tile gold"><b>${allThree}</b><span>choices all three of us love</span></div>
+      <div class="tile honey"><b>${two}</b><span>more choices two of us agree on</span></div>
+      <div class="tile"><b>${vol.length - needLead.length} of ${vol.length}</b><span>planning jobs have a lead</span></div>
+      <div class="tile"><b>${needLead.length + multi.length + noAgree.length}</b><span>items to settle at our next meeting</span></div>`;
+
+    // ---- discussion list
+    const d = [];
+    if (noAgree.length) d.push(`<li><b>No agreement yet:</b> ${noAgree.map((r) => `#${NUM[r.c.id]} ${esc(r.c.title)}`).join(", ")}</li>`);
+    if (multi.length) d.push(`<li><b>More than one lead offered:</b> ${multi.map((v) => `${esc(v.x.label)} (${v.lead.join(" & ")})`).join("; ")}</li>`);
+    if (needLead.length) d.push(`<li><b>Still needs a lead:</b> ${needLead.map((v) => esc(v.x.label) + (v.help.length ? ` <span class="muted">(help: ${v.help.join(", ")})</span>` : "")).join("; ")}</li>`);
+    $("discussBody").innerHTML = d.length ? `<ul>${d.join("")}</ul>` : `<p style="margin:0">Nothing to settle. Every section has a favorite and every job has one lead. 🐝</p>`;
+
+    // ---- Part 1 render
+    const photo = (id, alt) => id ? `<div class="ph"><img src="photos/${esc(id)}.jpg" alt="${esc(alt)}" onerror="this.parentElement.remove()"></div>` : "";
+    $("chapters").innerHTML = CH.map((ch) => {
+      const rs = rows.filter((r) => r.c.ch === ch.id);
+      if (!rs.length) return "";
+      return `<div class="chapter"><h3>${esc(ch.title)}</h3><div class="cats">${rs.map((r) => {
+        const c = r.c, badge = (w) => `<span class="badge ${w.who.length === 3 ? "b3" : "b2"}">${w.who.length === 3 ? "★ All three" : names(w.who)}</span>`;
+        let body;
+        if (!r.wins.length) body = `<p class="flag">No agreement yet. Let's discuss.</p>`;
+        else if (c.kind === "photo" || c.kind === "swatch") body = `<div class="wins">${r.wins.map((w) => `<div class="win">${c.kind === "swatch" ? `<div class="sw">${w.o[1].map((h) => `<i style="background:${h}"></i>`).join("")}</div>` : photo(w.o[1], w.o[0])}<div class="lab">${esc(w.o[0])}</div>${badge(w)}</div>`).join("")}</div>`;
+        else body = `<ul class="list">${r.wins.map((w) => `<li><span>${esc(w.o[0])}${w.o[2] ? `<span class="muted" style="font-size:13px"> · ${esc(w.o[2])}</span>` : ""}</span>${badge(w)}</li>`).join("")}</ul>`;
+        const also = r.singles.length ? `<p class="also">Also picked: ${r.singles.map((s) => `${esc(s.o[0])} <b>(${s.who[0]})</b>`).join(", ")}</p>` : "";
+        return `<article class="cat"><h4><span class="num">#${NUM[c.id]}</span>${esc(c.title)}</h4>${body}${also}</article>`;
+      }).join("")}</div></div>`;
+    }).join("");
+
+    // ---- Part 2 render
+    $("people").innerHTML = V.map((n) => {
+      const leads = vol.filter((v) => v.lead.includes(n)), helps = vol.filter((v) => v.help.includes(n));
+      return `<div class="person"><h4>${n}</h4><div class="count">${leads.length} lead · ${helps.length} helping</div>${leads.length ? `<ul>${leads.map((v) => `<li><b>${esc(v.x.label)}</b></li>`).join("")}</ul>` : '<p class="muted" style="margin:0">No leads offered</p>'}</div>`;
+    }).join("");
+    const groups = [...new Set(vol.map((v) => v.x.group))];
+    $("groups").innerHTML = groups.map((g) => `<div class="vgroup"><h4>${esc(g)}</h4>${vol.filter((v) => v.x.group === g).map((v) => `
+      <div class="vrow"><div class="t">${esc(v.x.label)}${v.x.due ? `<small>Due ${esc(v.x.due)}</small>` : ""}</div>
+      <div class="who">${v.lead.map((n) => `<span class="p lead">${n} · Lead</span>`).join("")}${v.help.map((n) => `<span class="p help">${n} · Help</span>`).join("")}</div>
+      <div>${!v.lead.length ? '<span class="badge bred">Needs a lead</span>' : v.lead.length > 1 ? '<span class="badge bamber">Two or more leads</span>' : '<span class="badge b3">✓ Lead set</span>'}</div></div>`).join("")}</div>`).join("");
+
+    // ---- comments
+    const notes = V.filter((n) => (b(n).note || "").trim());
+    $("quotes").innerHTML = notes.map((n) => `<div class="quote"><b>${n}</b><p>${esc(b(n).note.trim())}</p></div>`).join("");
+
+    $("loading").hidden = true;
+    ["tiles", "discuss", "part1", "part2"].forEach((id) => ($(id).hidden = false));
+    $("notes").hidden = !notes.length;
+  }
+  go();
+})();
+</script>
+<script src="bees.js"></script>
+</body>
+</html>

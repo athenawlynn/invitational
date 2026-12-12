@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Invitational Preferences</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4l40 23v46L50 96 10 73V27z' fill='%235f7458'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23e5a823'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;700&display=swap">
+<style>
+/* Garden Party, matching the committee survey: ivory ground, sage structure, honey for selected. One short form. */
+:root{
+  --ivory:#fbfaf4; --paper:#ffffff; --sage:#5f7458; --sage-soft:#dfe6d6; --sage-faint:#eef1e7;
+  --honey:#e5a823; --honey-soft:#f6e7bf; --ink:#2b3027; --muted:#66705f; --line:#e3e6d8; --red:#b3261e; --red-soft:#fdf1ef;
+  --f-disp:"Fraunces",Georgia,"Times New Roman",serif; --f-body:"Karla",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.55 var(--f-body);position:relative}
+[hidden]{display:none!important}
+.in{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);font-weight:400;text-wrap:balance;margin:0}
+.eyebrow{font:700 12px/1.3 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+.muted{color:var(--muted)}
+:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+
+.hero{background:var(--sage-soft);text-align:center;padding-block:calc(env(safe-area-inset-top,0px) + 40px) 34px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.04;margin:6px 0 8px}
+.hero h1 em{color:var(--sage)}
+.hero p{margin:0 auto;max-width:56ch;color:var(--muted)}
+.vine{display:block;margin:0 auto 6px;color:var(--sage)}
+
+main{display:grid;gap:22px;padding-block:30px 60px;position:relative;z-index:2}
+.bee-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bee{position:absolute;display:block;opacity:.92;transform:rotate(var(--tilt)) scaleX(var(--flip));animation:bob 5s ease-in-out infinite}
+.bee svg{display:block;width:100%;height:auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--tilt)) scaleX(var(--flip))}50%{transform:translateY(-9px) rotate(calc(var(--tilt) + 6deg)) scaleX(var(--flip))}}
+article.cat{position:relative}
+.bee.perch{width:34px;top:-20px;right:22px;left:auto;z-index:3}
+@media (max-width:700px){.bee{opacity:.85}.bee.perch{width:30px;top:-18px;right:14px}}
+@media (prefers-reduced-motion:reduce){.bee{animation:none}html{scroll-behavior:auto}}
+
+.why{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.why h2{font-size:26px;margin-bottom:8px}
+.why p{margin:0 0 10px}
+.why p:last-child{margin:0}
+
+.cat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:grid;gap:12px}
+.qnum{display:inline-block;font:700 13px/1 var(--f-body);color:var(--sage);background:var(--sage-faint);border-radius:999px;padding:5px 9px;margin-right:10px;vertical-align:4px}
+.cat h2{font-size:24px;line-height:1.2}
+.cat .hint{margin:-4px 0 0;color:var(--muted);font-size:15px}
+.req{color:var(--red);font-size:14px;font-weight:700;margin-left:4px}
+
+label.fld{display:grid;gap:6px;font-weight:700;font-size:15px}
+input[type=text],select,textarea{font:inherit;font-weight:400;border:1px solid #d3dac8;border-radius:12px;padding:11px 12px;background:var(--ivory);color:var(--ink);width:100%}
+textarea{resize:vertical}
+.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ranks .place{font:400 20px var(--f-disp);color:var(--sage)}
+@media (max-width:640px){.ranks{grid-template-columns:1fr}}
+
+.choices{display:grid;gap:8px}
+.choice{position:relative;display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--ivory);font-size:16px;line-height:1.35}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--sage);margin-top:1px;background:var(--paper);display:grid;place-items:center}
+.choice.multi .dot{border-radius:6px}
+.choice:has(input:checked){border-color:var(--sage);background:var(--sage-faint)}
+.choice:has(input:checked) .dot{background:var(--sage);box-shadow:inset 0 0 0 4px var(--paper)}
+.choice.multi:has(input:checked) .dot{box-shadow:none;color:#fff}
+.choice.multi .dot::after{content:"✓";font-size:12px;color:transparent}
+.choice.multi:has(input:checked) .dot::after{color:#fff}
+.choice:has(input:focus-visible){outline:3px solid var(--honey);outline-offset:2px}
+.choice small{display:block;color:var(--muted);font-size:14px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.row2{grid-template-columns:1fr}}
+
+.calwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.cal{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+.cal th,.cal td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cal th{background:var(--sage-faint);font-weight:700}
+.cal tr:last-child td{border-bottom:0}
+.cal td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--sage);font-weight:700}
+.cal td small{display:block;color:var(--muted);font-size:13.5px}
+.cal td small.theme{color:var(--ink);margin-top:2px}
+.cal .ti{font-size:17px;margin-right:6px;vertical-align:-2px}
+.cal td.c{white-space:nowrap}
+.cal a.map{display:block;font-size:13.5px;color:var(--sage);font-weight:700;margin-top:2px;white-space:nowrap}
+.who{display:grid;grid-template-columns:minmax(0,220px) auto;gap:10px;align-items:end;justify-content:start}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.names{grid-template-columns:1fr}}
+.numstate{margin:0;font-weight:700;font-size:15px}
+.numstate.ok{color:var(--sage)}.numstate.bad{color:var(--red)}
+.btn:disabled{opacity:.6;cursor:wait}
+.deadline{display:inline-block;margin:14px auto 0!important;background:var(--honey);color:#2b2005;border-radius:999px;padding:6px 16px;font-size:15px}
+.closed{background:var(--honey-soft);border-radius:18px;padding:22px 24px;display:grid;gap:8px}
+.closed h2{font-size:28px}.closed p{margin:0}
+.logo{display:block;margin:0 auto 10px;width:120px;height:120px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;box-shadow:0 2px 10px rgba(43,48,39,.12)}
+.placement{background:var(--honey-soft);border-radius:14px;padding:14px 18px;margin:0;font-size:15.5px}
+.rankcount{max-width:320px}
+.clubnote{font-size:14px;color:var(--muted);margin:0}
+.err{color:var(--red);font-weight:700;font-size:15px;margin:0}
+.btn{border:0;border-radius:999px;padding:14px 26px;background:var(--sage);color:#fff;font:700 17px var(--f-body);cursor:pointer;justify-self:start}
+.btn:hover{background:#4e6148}
+.btn.ghost{background:var(--paper);color:var(--sage);border:1.5px solid var(--sage)}
+
+.thanks{background:var(--honey-soft);border-radius:18px;padding:24px;display:grid;gap:12px}
+.thanks h2{font-size:28px}
+.thanks dl{margin:0;display:grid;gap:8px;background:var(--paper);border-radius:14px;padding:16px 18px}
+.thanks dl>div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px}
+.thanks dt{color:var(--muted);font-size:14px}
+.thanks dd{margin:0;font-weight:700}
+@media (max-width:640px){.thanks dl>div{grid-template-columns:1fr;gap:0}}
+
+.process{background:var(--paper);border:1px dashed var(--sage);border-radius:18px;padding:22px 24px}
+.process h2{font-size:24px;margin-bottom:4px}
+.process ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
+footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));background:var(--sage-soft);font:italic 400 18px var(--f-disp);color:var(--sage);position:relative;z-index:2}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <svg class="vine" width="140" height="24" viewBox="0 0 140 24" aria-hidden="true"><path d="M2 12h136" stroke="currentColor" stroke-width="1.2" fill="none"/><g fill="currentColor"><ellipse cx="36" cy="6" rx="7" ry="3.2" transform="rotate(-25 36 6)"/><ellipse cx="52" cy="18" rx="7" ry="3.2" transform="rotate(25 52 18)"/><ellipse cx="88" cy="6" rx="7" ry="3.2" transform="rotate(25 88 6)"/><ellipse cx="104" cy="18" rx="7" ry="3.2" transform="rotate(-25 104 18)"/></g><circle cx="70" cy="12" r="6" fill="#e5a823"/></svg>
+    <img class="logo" src="logo.jpg" alt="Eastpointe Country Club, est. 1974" width="120" height="120">
+    <div class="eyebrow">Eastpointe 9-Hole Ladies · 2027 season</div>
+    <h1>Invitational <em>Preferences</em></h1>
+    <p>Tell us which other clubs' invitationals you'd most like to play in.</p>
+    <p class="deadline" id="deadline">Please respond by <b>Wednesday, December 23, 2026</b></p>
+  </div>
+</header>
+
+<main class="in">
+  <section class="closed" id="closed" hidden><h2>This survey is now closed</h2><p>Responses were due Wednesday, December 23, 2026. Thank you to everyone who took part. If you have a question about your invitational placement, please contact Lynnie or the golf shop.</p></section>
+  <section class="why" aria-labelledby="whyTitle">
+    <h2 id="whyTitle">Why we're asking</h2>
+    <p>We're refining how we share spots at other clubs' invitationals so the process is as fair as possible. A few clubs are very popular, so not everyone can attend those events, but your answers help us place you in one of your top choices whenever we can.</p>
+    <p><b>Priority goes to members who play in Eastpointe “Queen Bee Invitational - A Royal Affair on the Fairway”</b> on Thursday, February 4, 2027.</p>
+  </section>
+
+  <form id="form" novalidate>
+    <div style="display:grid;gap:22px">
+      <article class="cat">
+        <h2><span class="qnum">1</span>About you<span class="req">Required</span></h2>
+        <p class="hint">Enter your member number. If you've answered before, enter it to see and change your answers.</p>
+        <div class="who">
+          <label class="fld" for="num">Member number
+            <input type="text" id="num" inputmode="numeric" autocomplete="off" maxlength="8" required>
+          </label>
+          <button class="btn ghost" type="button" id="find">Find me</button>
+        </div>
+        <p class="numstate" id="numState" role="status" hidden></p>
+        <div class="names">
+          <label class="fld" for="first">First name<input type="text" id="first" autocomplete="given-name" required></label>
+          <label class="fld" for="last">Last name<input type="text" id="last" autocomplete="family-name" required></label>
+        </div>
+      </article>
+
+      <p class="placement"><b>Preferred placement for away invitationals will be given to members who attend Eastpointe's Queen Bee Invitational.</b> This gives those members first consideration. Everyone else remains eligible.</p>
+      <article class="cat">
+        <h2><span class="qnum">2</span>Will you play in our home invitational?<span class="req">Required</span></h2>
+        <p class="hint">Eastpointe “Queen Bee Invitational - A Royal Affair on the Fairway” · Thursday, February 4, 2027 · 4-player scramble</p>
+        <div class="choices" role="radiogroup" aria-label="Home invitational">
+          <label class="choice"><input type="radio" name="home" value="Yes"><span class="dot"></span><span>Yes, I plan to play</span></label>
+          <label class="choice"><input type="radio" name="home" value="No"><span class="dot"></span><span>No, not this year</span></label>
+        </div>
+        <p class="hint" style="margin:0">Choosing "Yes" gives you preferred placement for away invitationals. Please choose "Yes" only if you plan to play.</p>
+      </article>
+
+      <article class="cat">
+        <h2><span class="qnum">3</span>How many invitationals would you like to play this season?</h2>
+        <div class="row2" role="radiogroup" aria-label="Number of invitationals">
+          <label class="choice"><input type="radio" name="count" value="1"><span class="dot"></span><span>1</span></label>
+          <label class="choice"><input type="radio" name="count" value="2"><span class="dot"></span><span>2</span></label>
+          <label class="choice"><input type="radio" name="count" value="3"><span class="dot"></span><span>3</span></label>
+          <label class="choice"><input type="radio" name="count" value="4"><span class="dot"></span><span>4 or more</span></label>
+        </div>
+      </article>
+
+      <article class="cat">
+        <h2>2027 Invitational Calendar</h2>
+        <p class="hint">Clubs hosting this season, by date. Tap "Drive time from Eastpointe" to see the distance on Google Maps. Costs and times are listed where the club has shared them.</p>
+        <div class="calwrap"><table class="cal"><thead><tr><th>Date</th><th>Club &amp; theme</th><th>Where</th><th>Schedule</th><th>Cost</th></tr></thead><tbody id="cal"></tbody></table></div>
+      </article>
+
+      <article class="cat">
+        <h2><span class="qnum">4</span>In order of preference, rank the 2027 invitationals you would like to attend.<span class="req">Required</span></h2>
+        <p class="hint">Rank as many or as few as you like. Only rank clubs you'd really go to.</p>
+        <label class="fld rankcount" for="rankCount">How many clubs would you like to rank?
+          <select id="rankCount"></select>
+        </label>
+        <div class="ranks" id="ranks"></div>
+      </article>
+
+
+      <article class="cat">
+        <h2><span class="qnum">5</span>How far are you willing to drive?</h2>
+        <div class="choices" role="radiogroup" aria-label="Drive time">
+          <label class="choice"><input type="radio" name="drive" value="0"><span class="dot"></span><span>Palm Beach Gardens only <small>About 15 minutes · Frenchman's Reserve, PGA National, Ballen Isles</small></span></label>
+          <label class="choice"><input type="radio" name="drive" value="1"><span class="dot"></span><span>Up to Jupiter <small>About 25 minutes · adds Jonathan's Landing, Admirals Cove, Jupiter Country Club</small></span></label>
+          <label class="choice"><input type="radio" name="drive" value="2"><span class="dot"></span><span>Up to Stuart and Palm City <small>About 45 minutes · adds Willoughby, Mariner Sands, Monarch, Harbour Ridge</small></span></label>
+        </div>
+      </article>
+
+      <article class="cat">
+        <h2><span class="qnum">6</span>If the clubs you ranked are full, would you play somewhere else?</h2>
+        <div class="choices" role="radiogroup" aria-label="Alternate club">
+          <label class="choice"><input type="radio" name="alt" value="Yes"><span class="dot"></span><span>Yes, any club within my drive time</span></label>
+          <label class="choice"><input type="radio" name="alt" value="Maybe"><span class="dot"></span><span>Maybe, please check with me first</span></label>
+          <label class="choice"><input type="radio" name="alt" value="No"><span class="dot"></span><span>No, only the clubs I ranked</span></label>
+        </div>
+      </article>
+
+      <article class="cat">
+        <h2><span class="qnum">7</span>Anything else we should know?</h2>
+        <label class="fld" for="notes">Comments
+          <textarea id="notes" rows="3" placeholder="Optional"></textarea>
+        </label>
+      </article>
+
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn" type="submit" id="submit">Submit my preferences</button>
+      <p class="muted" style="margin:0;font-size:14.5px">Please submit by Wednesday, December 23, 2026. You can change your answers any time before then.</p>
+    </div>
+  </form>
+
+  <section class="thanks" id="thanks" hidden aria-live="polite">
+    <div class="eyebrow">Saved ✓</div>
+    <h2>Thank you! Your preferences are in.</h2>
+    <dl id="summary"></dl>
+    <p class="muted" style="margin:0">You can change your answers any time before Wednesday, December 23, 2026. Just come back and enter your member number again.</p>
+    <button class="btn ghost" type="button" id="again">Edit my answers</button>
+  </section>
+
+</main>
+<footer>Good friends · Great golf · Sweet memories</footer>
+
+<script>
+(() => {
+  // Clubs hosting a 2027 invitational with a firm date, from Lynnie's 2027 club spreadsheet (Nov 22 draft).
+  const CLUBS = [
+    { id: "JL", club: "Jonathan's Landing", town: "Jupiter", q: "Jonathan's Landing Golf Club, Jupiter, FL", date: "Wed, Jan 20", theme: "", time: "9:30 start · Old Trail Medal Course", cost: "" },
+    { id: "FR", club: "Frenchman's Reserve", town: "Palm Beach Gardens", q: "Frenchman's Reserve Country Club, Palm Beach Gardens, FL", date: "Thu, Jan 21", theme: "Peace, Love and Golf", icon: "☮️", time: "", cost: "" },
+    { id: "AC", club: "Admirals Cove", town: "Jupiter", q: "Admirals Cove, Jupiter, FL", date: "Wed, Feb 10", theme: "Galentine's", icon: "💕", time: "8:00 breakfast · 9:30 start", cost: "$125" },
+    { id: "WB", club: "Willoughby", town: "Stuart", q: "Willoughby Golf Club, Stuart, FL", date: "Thu, Feb 11", theme: "Paris, The City of Love", icon: "🗼", time: "9:00 breakfast · 10:00 start", cost: "" },
+    { id: "JC", club: "Jupiter Country Club", town: "Jupiter", q: "Jupiter Country Club, Jupiter, FL", date: "Thu, Feb 18", theme: "Cowgirl Classic", icon: "🤠", time: "9:00 breakfast · 9:30 shotgun", cost: "" },
+    { id: "MO", club: "Monarch", town: "Palm City", q: "Monarch Country Club, Palm City, FL", date: "Tue, Feb 23", theme: "", time: "", cost: "" },
+    { id: "MS", club: "Mariner Sands", town: "Stuart", q: "Mariner Sands Country Club, Stuart, FL", date: "Tue, Mar 2", theme: "Mama Tee-a", icon: "🪩", time: "11:30 lunch · 1:00 shotgun", cost: "" },
+    { id: "PG", club: "PGA National", town: "Palm Beach Gardens", q: "PGA National Resort, Palm Beach Gardens, FL", date: "Thu, Mar 18", theme: "Let's Get Physical", icon: "🤸‍♀️", time: "12:30 registration · 1:30 start", cost: "$140" },
+    { id: "BI", club: "Ballen Isles", town: "Palm Beach Gardens", q: "BallenIsles Country Club, Palm Beach Gardens, FL", date: "Thu, Apr 8", theme: "", time: "Breakfast 8:00 · 9:00 start", cost: "" },
+    { id: "HR", club: "Harbour Ridge Yacht & Country Club", town: "Palm City", q: "Harbour Ridge Yacht & Country Club, Palm City, FL", date: "Date to come", theme: "", time: "", cost: "" }
+  ];
+  const ORIGIN = "Eastpointe Country Club, Palm Beach Gardens, FL";
+  const mapUrl = (c) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(ORIGIN) + "&destination=" + encodeURIComponent(c.q) + "&travelmode=driving";
+  const label = (c) => `${c.club} · ${c.date}`;
+  document.getElementById("cal").innerHTML = CLUBS.map((c) => `<tr><td class="d">${c.date}</td><td><b>${c.club}</b>${c.theme ? `<small class="theme"><span class="ti" aria-hidden="true">${c.icon}</span>${c.theme}</small>` : `<small>Theme to come</small>`}</td><td>${c.town}<a class="map" href="${mapUrl(c)}" target="_blank" rel="noopener">Drive time from Eastpointe ↗</a></td><td>${c.time || '<span class="muted">To come</span>'}</td><td class="c">${c.cost || '<span class="muted">To come</span>'}</td></tr>`).join("");
+  const $ = (id) => document.getElementById(id);
+  // Rankings: members choose how many clubs to rank (1 to all), then pick them in order.
+  const ORD = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
+  let sels = [];
+  $("rankCount").innerHTML = CLUBS.map((_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+  $("rankCount").value = "3";
+  function renderRanks(keep) {
+    const n = +$("rankCount").value, prev = keep || sels.map((s) => s.value);
+    $("ranks").innerHTML = Array.from({ length: n }, (_, i) => `<label class="fld" for="rk${i}"><span class="place">${ORD(i + 1)} choice</span><select id="rk${i}"><option value="">Choose a club</option>${CLUBS.map((c) => `<option value="${c.id}">${label(c)}</option>`).join("")}</select></label>`).join("");
+    sels = [...$("ranks").querySelectorAll("select")];
+    sels.forEach((s, i) => { s.value = prev[i] || ""; s.addEventListener("change", syncRanks); });
+    syncRanks();
+  }
+  // Hide a club in the other lists once it's picked.
+  function syncRanks() {
+    const picked = sels.map((s) => s.value);
+    sels.forEach((s, i) => [...s.options].forEach((o) => { o.hidden = !!o.value && picked.includes(o.value) && picked[i] !== o.value; }));
+  }
+  $("rankCount").addEventListener("change", () => renderRanks());
+  renderRanks([]);
+
+  const val = (n) => document.querySelector(`input[name="${n}"]:checked`)?.value || "";
+  const setVal = (n, v) => { const el = document.querySelector(`input[name="${n}"][value="${v}"]`); if (el) el.checked = true; };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const num = () => { const d = $("num").value.replace(/\D/g, ""); return d && d.length < 5 ? d.padStart(5, "0") : d; };
+  let verified = "";
+  // Survey closes at the end of Wednesday, December 23, 2026 (Eastern time). The server enforces this too.
+  const CLOSES = Date.parse("2026-12-24T05:00:00Z");
+  if (Date.now() >= CLOSES) {
+    $("closed").hidden = false; $("deadline").hidden = true;
+    [$("form"), document.querySelector(".placement")].forEach((el) => el && (el.hidden = true));
+  }
+
+  function numState(msg, ok) { const el = $("numState"); el.textContent = msg; el.className = "numstate " + (ok ? "ok" : "bad"); el.hidden = !msg; }
+  async function api(body) {
+    const r = await fetch("/api/member", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const data = await r.json().catch(() => ({}));
+    return { status: r.status, data };
+  }
+  async function findMe() {
+    if (!num()) { numState("Please enter your member number.", false); return false; }
+    $("find").disabled = true;
+    try {
+      const { status, data } = await api({ action: "check", num: num() });
+      if (status === 404) { verified = ""; numState("We can't find that number among golf memberships. Please check it, or call the golf shop.", false); return false; }
+      if (!data.ok) throw new Error();
+      verified = num();
+      const a = data.existing;
+      if (a) {
+        $("first").value = a.first || ""; $("last").value = a.last || "";
+        setVal("home", a.home); setVal("count", a.count); setVal("drive", a.drive); setVal("alt", a.alt);
+        if (a.ranks && a.ranks.length) { $("rankCount").value = String(a.ranks.length); renderRanks(a.ranks); }
+        $("notes").value = a.notes || "";
+        numState("✓ Member number found. We've filled in your earlier answers, so change anything and submit again.", true);
+      } else numState("✓ Member number found. Please continue below.", true);
+      return true;
+    } catch { numState("We couldn't check your number just now. Please try again in a minute.", false); return false; }
+    finally { $("find").disabled = false; }
+  }
+  $("find").addEventListener("click", findMe);
+  $("num").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); findMe(); } });
+  $("num").addEventListener("input", () => { if (num() !== verified) { verified = ""; $("numState").hidden = true; } });
+
+  const CLUB = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
+  const DRIVE = ["Palm Beach Gardens only", "Up to Jupiter", "Up to Stuart and Palm City"];
+  const ALT = { Yes: "Yes, any club within my drive time", Maybe: "Maybe, please check with me first", No: "No, only the clubs I ranked" };
+  const HOME = { Yes: "Yes, I plan to play", No: "No, not this year" };
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const missing = [];
+    if (!num()) missing.push("your member number");
+    if (!$("first").value.trim() || !$("last").value.trim()) missing.push("your first and last name");
+    if (!val("home")) missing.push("the home invitational (question 2)");
+    if (sels.some((s) => !s.value)) missing.push(`a club for each of your ${sels.length} choices in question 4, or fewer clubs to rank`);
+    if (missing.length) { $("err").textContent = "Please add " + missing.join(", ") + "."; $("err").hidden = false; return; }
+    if (verified !== num() && !(await findMe())) { $("err").textContent = "Please check your member number in question 1."; $("err").hidden = false; $("num").focus(); return; }
+    $("err").hidden = true;
+    const answers = { first: $("first").value.trim(), last: $("last").value.trim(), home: val("home"), ranks: sels.map((s) => s.value).filter(Boolean), count: val("count"), drive: val("drive"), alt: val("alt"), notes: $("notes").value.trim() };
+    $("submit").disabled = true; $("submit").textContent = "Saving…";
+    try {
+      const { status, data } = await api({ action: "save", num: num(), answers });
+      if (status === 403 && data.error === "closed") { $("err").textContent = "Sorry, the survey closed on Wednesday, December 23, 2026."; $("err").hidden = false; return; }
+      if (!data.ok) throw new Error(status);
+    } catch {
+      $("err").textContent = "Your answers didn't save. Please check your connection and press Submit again."; $("err").hidden = false; return;
+    } finally { $("submit").disabled = false; $("submit").textContent = "Submit my preferences"; }
+    const rows = [
+      ["Name", `${answers.first} ${answers.last}`], ["Home invitational", HOME[answers.home]],
+      ...answers.ranks.map((id, i) => [ORD(i + 1) + " choice", label(CLUB[id])]),
+      ["Invitationals this season", answers.count ? (answers.count === "4" ? "4 or more" : answers.count) : "No answer"],
+      ["Willing to drive", answers.drive ? DRIVE[+answers.drive] : "No answer"],
+      ["If ranked clubs are full", ALT[answers.alt] || "No answer"], ["Comments", answers.notes || "None"]
+    ];
+    $("summary").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    $("form").hidden = true; $("thanks").hidden = false; $("thanks").scrollIntoView({ block: "start" });
+  });
+  $("again").addEventListener("click", () => { $("thanks").hidden = true; $("form").hidden = false; $("form").scrollIntoView({ block: "start" }); });
+})();
+</script>
+<script src="bees.js"></script>
+</body>
+</html>
