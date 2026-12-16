@@ -126,10 +126,13 @@ textarea{resize:vertical}
 .process{background:var(--paper);border:1px dashed var(--sage);border-radius:18px;padding:22px 24px}
 .process h2{font-size:24px;margin-bottom:4px}
 .process ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
-footer{text-align:center;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));background:#460025;border-top:3px solid #d4af5a;font:italic 400 clamp(18px,3.2vw,28px) var(--f-disp);color:#f3dfa6;white-space:nowrap;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;padding-inline:16px}
+footer{text-align:center;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));background:#460025;border-top:3px solid #d4af5a;font:italic 400 clamp(18px,3.2vw,28px) var(--f-disp);color:#f3dfa6;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;padding-inline:16px}
 /* Plum band and gold rules, like the bottom of the Queen Bee flyer. */
 footer::before,footer::after{content:"";flex:0 1 120px;min-width:14px;height:1.5px;background:linear-gradient(90deg,transparent,#d4af5a)}
 footer::after{background:linear-gradient(90deg,#d4af5a,transparent)}
+footer .ft{display:grid;gap:4px;text-wrap:balance}
+footer .ft2{font:500 clamp(13px,1.6vw,15px)/1.4 var(--f-body);letter-spacing:.08em;color:#e6c97a;font-style:normal}
+@media (max-width:560px){footer::before,footer::after,footer .dash{display:none}footer .tag{display:block}}
 </style>
 </head>
 <body>
@@ -266,7 +269,7 @@ footer::after{background:linear-gradient(90deg,#d4af5a,transparent)}
   </section>
 
 </main>
-<footer>A Royal Affair on the Fairway</footer>
+<footer><span class="ft"><span class="ft1">Queen Bee Invitational<span class="dash"> - </span><span class="tag">A Royal Affair on the Fairway</span></span><span class="ft2">Thursday, February 4, 2027 · 4-player scramble</span></span></footer>
 
 <script>
 (() => {
