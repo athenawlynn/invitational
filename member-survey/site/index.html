@@ -122,7 +122,10 @@ textarea{resize:vertical}
 .process{background:var(--paper);border:1px dashed var(--sage);border-radius:18px;padding:22px 24px}
 .process h2{font-size:24px;margin-bottom:4px}
 .process ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
-footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));background:var(--sage-soft);font:italic 400 18px var(--f-disp);color:var(--sage);position:relative;z-index:2}
+footer{text-align:center;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));background:#460025;border-top:3px solid #d4af5a;font:italic 400 clamp(18px,3.2vw,28px) var(--f-disp);color:#f3dfa6;white-space:nowrap;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;padding-inline:16px}
+/* Plum band and gold rules, like the bottom of the Queen Bee flyer. */
+footer::before,footer::after{content:"";flex:0 1 120px;min-width:14px;height:1.5px;background:linear-gradient(90deg,transparent,#d4af5a)}
+footer::after{background:linear-gradient(90deg,#d4af5a,transparent)}
 </style>
 </head>
 <body>
@@ -242,7 +245,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   </section>
 
 </main>
-<footer>Good friends · Great golf · Sweet memories</footer>
+<footer>A Royal Affair on the Fairway</footer>
 
 <script>
 (() => {
