@@ -60,6 +60,32 @@ th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);verti
 th{background:var(--sage-faint);font-weight:700;font-size:13.5px;position:sticky;top:0}
 tr:last-child td{border-bottom:0}
 td small{display:block;color:var(--muted);font-size:12.5px}
+.btn.red{background:var(--red)}.btn.red:hover{background:#8f1e18}
+.btn.big{font-size:18px;padding:15px 28px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.official{border:2px solid var(--red)}
+.official h2 .tag{font:700 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:999px;padding:3px 10px;margin-left:10px;vertical-align:5px}
+.lock{background:var(--red-soft);color:var(--red);border-radius:12px;padding:10px 14px;margin:0;font-weight:700}
+.note{background:var(--honey-soft);border-radius:12px;padding:10px 14px;margin:0}
+.fld{display:grid;gap:4px;font-weight:700;font-size:15px}
+.fld input,.fld textarea,.spots input{font:inherit;font-weight:400;padding:9px 11px;border:1px solid #d3dac8;border-radius:10px;background:var(--ivory)}
+.spots input[type=number]{width:72px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+table.small{min-width:0}
+.confirm{border:2px dashed var(--red);border-radius:14px;padding:16px;display:grid;gap:10px;background:var(--red-soft)}
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.club{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--ivory);display:grid;gap:8px;align-content:start}
+.club h3{font:400 19px/1.2 var(--f-disp);margin:0}
+.club .meta{font-size:13.5px;color:var(--muted)}
+.club ol{margin:0;padding-left:20px;display:grid;gap:3px;font-size:14.5px}
+.club .lbl{font:700 11.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-top:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.p1{background:var(--honey);color:#2b2005}.p2{background:var(--honey-soft)}.p3{background:var(--sage-faint)}.pa{background:#e4e2da;color:var(--muted)}
+.pm,.pend{background:var(--red-soft);color:var(--red)}
+.full{color:var(--sage);font-weight:700}.open{color:var(--red);font-weight:700}
+details>summary{cursor:pointer;font-weight:700;color:var(--sage)}
+.runhead{background:var(--sage-faint);border-radius:12px;padding:12px 14px;margin:0}
 footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));background:var(--sage-soft);font:italic 400 18px var(--f-disp);color:var(--sage);position:relative;z-index:2}
 </style>
 </head>
@@ -86,11 +112,21 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   <div id="data" hidden style="display:grid;gap:22px">
     <section class="tiles" id="tiles"></section>
     <div class="row">
-      <button class="btn" type="button" id="toDraw">Run the draw on these responses</button>
+      <button class="btn ghost" type="button" id="toDraw">Practice draw (not saved)</button>
       <button class="btn ghost" type="button" id="csv">Download responses (CSV)</button>
       <button class="btn ghost" type="button" id="refresh">Refresh</button>
       <span class="muted" id="when" style="font-size:14px"></span>
     </div>
+
+    <article class="cat official" id="official">
+      <h2>Official draw<span class="tag">Saved</span></h2>
+      <p class="sub">The real draw. It runs once on the server, the result is saved permanently, and every step is logged. Use "Practice draw" above to try things out first.</p>
+      <label class="fld" for="offName" style="max-width:360px">Your name (for the log)<input type="text" id="offName" maxlength="60" autocomplete="name"></label>
+      <div id="offBody" style="display:grid;gap:14px"><p class="muted" style="margin:0">Loading…</p></div>
+      <details id="logBox"><summary>Log of every official run and download</summary>
+        <div class="tablewrap" style="margin-top:10px"><table class="small"><thead><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr></thead><tbody id="logRows"></tbody></table></div>
+      </details>
+    </article>
 
     <article class="cat">
       <h2>Responses</h2>
@@ -124,7 +160,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
       if (r.status === 401) { $("gateErr").textContent = "That passcode isn't right. Please try again."; $("gateErr").hidden = false; $("gate").hidden = false; $("data").hidden = true; return; }
       if (!d.ok) throw new Error();
       try { sessionStorage.setItem("qb-admin", pass); } catch {}
-      data = d; render();
+      data = d; render(); loadOfficial();
       $("gate").hidden = true; $("data").hidden = false;
     } catch { $("gateErr").textContent = "Couldn't load responses. Please check your connection and try again."; $("gateErr").hidden = false; }
     finally { $("go").disabled = false; }
@@ -166,6 +202,143 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
     try { sessionStorage.setItem("qb-real-members", JSON.stringify(members)); } catch {}
     location.href = "draw.html#real";
   });
+
+  /* ---------- official draw ---------- */
+  const DEF = [
+    ["JL", "Jonathan's Landing", "Jan 20", 4, 2], ["FR", "Frenchman's Reserve", "Jan 21", 4, 2], ["PL", "Piper's Landing", "Jan 27", 4, 2],
+    ["HR", "Harbour Ridge", "Feb 2", 4, 2], ["AC", "Admirals Cove", "Feb 10", 6, 6, true], ["WB", "Willoughby", "Feb 11", 4, 2],
+    ["JC", "Jupiter Country Club", "Feb 18", 5, 3, true], ["MO", "Monarch", "Feb 23", 4, 2], ["MS", "Mariner Sands", "Mar 2", 4, 2],
+    ["PG", "PGA National", "Mar 18", 4, 2], ["BI", "Ballen Isles", "Apr 8", 4, 2]
+  ].map(([id, name, date, spots, alts, confirmed]) => ({ id, name, date, spots, alts, confirmed: !!confirmed }));
+  const NAME = Object.fromEntries(DEF.map((c) => [c.id, c]));
+  const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
+  const tag = (how) => how === 1 ? '<span class="pill p1">1st</span>' : how === 2 ? '<span class="pill p2">2nd</span>' : typeof how === "number" ? `<span class="pill p3">${ord(how)}</span>` : how === "check" ? '<span class="pill pm">alternate · check first</span>' : '<span class="pill pa">alternate club</span>';
+  const howTxt = (h) => typeof h === "number" ? ord(h) + " choice" : h === "check" ? "Alternate club (check first)" : "Alternate club";
+  const when = (iso) => new Date(iso).toLocaleString([], { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  let off = null, view = null;
+  try { $("offName").value = localStorage.getItem("qb-name") || ""; } catch {}
+  $("offName").addEventListener("change", () => { try { localStorage.setItem("qb-name", $("offName").value.trim()); } catch {} });
+  const myName = () => $("offName").value.trim();
+
+  async function api(body) {
+    const r = await fetch("/api/draw-official", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ passcode: pass, name: myName(), ...body }) });
+    const d = await r.json().catch(() => ({}));
+    return { status: r.status, d };
+  }
+  async function loadOfficial() {
+    const { d } = await api({ action: "status" });
+    if (!d.ok) { $("offBody").innerHTML = '<p class="err">Couldn\'t load the official draw. Press Refresh to try again.</p>'; return; }
+    off = d; view = d.runs.length ? d.runs[d.runs.length - 1].n : null; renderOfficial();
+  }
+
+  function settingsForm(prefix, clubs, code, redo) {
+    return `<div class="two">
+        <label class="fld" for="${prefix}Code">Draw code<input type="text" id="${prefix}Code" maxlength="20" value="${esc(code)}" placeholder="Pick one together, for example QB-0104"></label>
+      </div>
+      <div class="tablewrap"><table class="small spots"><thead><tr><th>Club</th><th>Date</th><th>Spots</th><th>Alternates</th><th>Confirmed by the club?</th></tr></thead><tbody>
+      ${clubs.map((c) => `<tr><td><b>${esc(NAME[c.id].name)}</b></td><td>${NAME[c.id].date}</td>
+        <td><input type="number" min="0" max="40" value="${c.spots}" data-s="${c.id}" aria-label="${esc(NAME[c.id].name)} spots"></td>
+        <td><input type="number" min="0" max="40" value="${c.alts}" data-a="${c.id}" aria-label="${esc(NAME[c.id].name)} alternates"></td>
+        <td><label><input type="checkbox" data-c="${c.id}" ${c.confirmed ? "checked" : ""}> Yes</label></td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="muted" style="margin:0;font-size:14px">Leave "Confirmed" unticked for clubs still using a guess. Those clubs are marked Pending on the result.</p>
+      ${redo ? `<label class="fld" for="${prefix}Reason">Why are you re-running it? (required, saved in the log)<textarea id="${prefix}Reason" rows="2" maxlength="300"></textarea></label>` : ""}`;
+  }
+  const readSettings = (root) => ({
+    clubs: DEF.map((c) => ({ id: c.id, spots: +root.querySelector(`[data-s="${c.id}"]`).value, alts: +root.querySelector(`[data-a="${c.id}"]`).value, confirmed: root.querySelector(`[data-c="${c.id}"]`).checked }))
+  });
+
+  function renderOfficial() {
+    const runs = off.runs, cur = runs.find((r) => r.n === view);
+    const lock = off.closed ? "" : '<p class="lock">🔒 Locked until the survey closes at the end of Wednesday, December 23, 2026.</p>';
+    let h = "";
+    if (!runs.length) {
+      h = `${lock}<p class="muted" style="margin:0">Not run yet. Check the spots, agree on a draw code, then press the red button. <b>It can only be run once.</b></p>
+        <div id="newForm" style="display:grid;gap:12px">${settingsForm("new", DEF, "", false)}</div>
+        <div class="row"><button class="btn red big" type="button" id="runBtn" ${off.closed ? "" : "disabled"}>Run the official draw</button></div>
+        <div id="confirmBox"></div>`;
+    } else {
+      const latest = runs[runs.length - 1];
+      const pend = cur.clubs.filter((c) => !c.confirmed).map((c) => NAME[c.id].name);
+      h = `<p class="runhead"><b>${cur.n === latest.n ? "Official result" : "Earlier result, replaced by run " + latest.n}</b> · Run ${cur.n} · by ${esc(cur.by)} on ${when(cur.at)} · draw code <b>${esc(cur.code)}</b> · ${cur.responses} responses${cur.reason ? `<br>Reason for re-run: ${esc(cur.reason)}` : ""}</p>
+        ${pend.length ? `<p class="note"><b>Pending:</b> ${pend.map(esc).join(", ")} used numbers not yet confirmed by the club.</p>` : ""}
+        <div class="row"><button class="btn" type="button" id="dlBtn">Download this result (CSV)</button>
+        ${runs.length > 1 ? `<label class="muted" style="font-size:15px">Show run <select id="runSel">${runs.map((r) => `<option value="${r.n}" ${r.n === cur.n ? "selected" : ""}>Run ${r.n}${r.n === latest.n ? " (official)" : ""} · ${when(r.at)}</option>`).join("")}</select></label>` : ""}</div>
+        <div class="clubs">${cur.result.clubs.map((c) => `<div class="club"><h3>${esc(c.name)}</h3>
+          <div class="meta">${c.date} · ${c.spots} spots · ${c.open > 0 ? `<span class="open">${c.open} open</span>` : '<span class="full">Full</span>'}${cur.clubs.find((x) => x.id === c.id).confirmed ? "" : ' <span class="pill pend">Pending</span>'}</div>
+          <div class="lbl">Playing</div>${c.playing.length ? `<ol>${c.playing.map((x) => `<li>${esc(x.name)}${tag(x.how)}</li>`).join("")}</ol>` : '<p class="muted" style="margin:0">No one</p>'}
+          <div class="lbl">Alternates</div>${c.alternates.length ? `<ol>${c.alternates.map((n) => `<li>${esc(n)}</li>`).join("")}</ol>${c.moreInterested ? `<div class="meta">+${c.moreInterested} more interested</div>` : ""}` : '<p class="muted" style="margin:0">None</p>'}
+        </div>`).join("")}</div>
+        <details><summary>By member (${cur.result.members.length})</summary><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Draw #</th><th>Member</th><th>Queen Bee</th><th>Her choices</th><th>Wants</th><th>Placed</th></tr></thead><tbody>
+          ${cur.result.members.map((m) => `<tr><td>${m.drawNo}</td><td><b>${esc(m.name)}</b></td><td>${m.home === "Yes" ? "Yes" : "No"}</td><td>${m.ranks.map((id, i) => `${i + 1}. ${esc(NAME[id].name)}`).join("<br>")}</td><td>${m.want}</td>
+            <td>${m.placed.length ? m.placed.map((x) => `${esc(NAME[x.club].name)}${tag(x.how)}`).join("<br>") : '<span class="muted">Not placed</span>'}</td></tr>`).join("")}
+        </tbody></table></div></details>
+        <details id="redo"><summary>Something wrong? Re-run the official draw</summary>
+          <div style="display:grid;gap:12px;margin-top:12px">
+            <p class="note" style="margin:0">Only re-run if something was wrong, for example a club's numbers changed. Run ${latest.n} is kept, and the new run becomes the official result. The re-run and your reason are logged.</p>
+            ${lock}<div id="newForm" style="display:grid;gap:12px">${settingsForm("new", latest.clubs, latest.code, true)}</div>
+            <div class="row"><button class="btn red" type="button" id="runBtn" ${off.closed ? "" : "disabled"}>Re-run the official draw</button></div>
+            <div id="confirmBox"></div>
+          </div></details>`;
+    }
+    $("offBody").innerHTML = h;
+    $("logRows").innerHTML = off.log.map((l) => `<tr><td>${when(l.at)}</td><td>${esc(l.by)}</td><td>${esc(l.action)}</td><td>${esc(l.detail)}</td></tr>`).join("") || '<tr><td colspan="4" class="muted">Nothing yet.</td></tr>';
+    const sel = $("runSel"); if (sel) sel.addEventListener("change", () => { view = +sel.value; renderOfficial(); });
+    const dl = $("dlBtn"); if (dl) dl.addEventListener("click", () => download(cur));
+    const rb = $("runBtn"); if (rb) rb.addEventListener("click", askConfirm);
+  }
+
+  function askConfirm() {
+    const redo = off.runs.length > 0, word = redo ? "REDRAW" : "DRAW";
+    const root = $("newForm"), st = readSettings(root), code = $("newCode").value.trim().toUpperCase();
+    const reason = redo ? $("newReason").value.trim() : "";
+    const errs = [];
+    if (!myName()) errs.push("your name (at the top of this box)");
+    if (!code) errs.push("a draw code");
+    if (st.clubs.some((c) => !Number.isInteger(c.spots) || c.spots < 0 || c.spots > 40 || !Number.isInteger(c.alts) || c.alts < 0 || c.alts > 40)) errs.push("spots and alternates as whole numbers from 0 to 40");
+    if (redo && reason.length < 5) errs.push("a reason for the re-run");
+    if (errs.length) { $("confirmBox").innerHTML = `<p class="err">Please add ${errs.join(", ")}.</p>`; return; }
+    const n = data.responses.filter((r) => r.answers.ranks).length;
+    const pend = st.clubs.filter((c) => !c.confirmed).map((c) => NAME[c.id].name);
+    $("confirmBox").innerHTML = `<div class="confirm" role="alertdialog" aria-labelledby="cfT">
+      <b id="cfT">${redo ? "Re-run the official draw?" : "Run the official draw?"}</b>
+      <div>${n} responses · draw code <b>${esc(code)}</b> · ${st.clubs.reduce((a, c) => a + c.spots, 0)} spots across ${st.clubs.length} clubs · run by <b>${esc(myName())}</b></div>
+      ${pend.length ? `<div><b>Not confirmed by the club:</b> ${pend.map(esc).join(", ")}</div>` : ""}
+      <div>${redo ? `Run ${off.runs[off.runs.length - 1].n} will be kept, but this becomes the official result.` : "This can only be done once. The result is saved permanently and logged under your name."}</div>
+      <label class="fld" for="cfWord">Type ${word} to confirm<input type="text" id="cfWord" autocomplete="off" style="max-width:220px"></label>
+      <div class="row"><button class="btn red" type="button" id="cfGo">${redo ? "Re-run it" : "Run it"}</button><button class="btn ghost" type="button" id="cfNo">Cancel</button></div>
+      <p class="err" id="cfErr" role="alert" hidden></p></div>`;
+    $("cfNo").addEventListener("click", () => ($("confirmBox").innerHTML = ""));
+    $("cfGo").addEventListener("click", async () => {
+      if ($("cfWord").value.trim().toUpperCase() !== word) { $("cfErr").textContent = `Please type ${word} exactly.`; $("cfErr").hidden = false; return; }
+      $("cfGo").disabled = true; $("cfGo").textContent = "Running…";
+      const { d } = await api({ action: "run", code, clubs: st.clubs, reason, confirm: word });
+      if (d.ok) { off = d; view = d.runs[d.runs.length - 1].n; renderOfficial(); $("official").scrollIntoView({ behavior: "smooth" }); return; }
+      const msg = { "not-closed": "The survey hasn't closed yet.", "busy": "Someone else ran it at the same moment. Refresh to see their result.", "no-responses": "There are no responses to draw.", "needs-reason": "A re-run needs a reason.", "bad-spots": "Please check the spot numbers." }[d.error] || "Something went wrong. Nothing was saved. Please try again.";
+      $("cfErr").textContent = msg; $("cfErr").hidden = false; $("cfGo").disabled = false; $("cfGo").textContent = redo ? "Re-run it" : "Run it";
+    });
+  }
+
+  async function download(run) {
+    if (!myName()) { alert("Please type your name at the top of the Official draw box first. Downloads are logged."); $("offName").focus(); return; }
+    const q = (x) => '"' + String(x ?? "").replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+    const rows = [["Official draw", `Run ${run.n}`], ["Run by", run.by], ["When", when(run.at)], ["Draw code", run.code], ["Responses", run.responses]];
+    if (run.reason) rows.push(["Reason for re-run", run.reason]);
+    rows.push([], ["Club", "Date", "Spots", "Confirmed by club", "Playing", "How placed", "Alternates (in order)"]);
+    run.result.clubs.forEach((c) => {
+      const conf = run.clubs.find((x) => x.id === c.id).confirmed ? "Yes" : "Pending";
+      const n = Math.max(c.playing.length, 1);
+      for (let i = 0; i < n; i++) rows.push([i ? "" : c.name, i ? "" : c.date, i ? "" : c.spots, i ? "" : conf, c.playing[i]?.name || "", c.playing[i] ? howTxt(c.playing[i].how) : "", c.alternates[i] || ""]);
+      c.alternates.slice(n).forEach((a) => rows.push(["", "", "", "", "", "", a]));
+    });
+    rows.push([], ["Draw #", "Member", "Queen Bee", "Rankings, in order", "Wants", "Placed"]);
+    run.result.members.forEach((m) => rows.push([m.drawNo, m.name, m.home === "Yes" ? "Yes" : "No", m.ranks.map((id, i) => `${i + 1}. ${NAME[id].name}`).join("; "), m.want, m.placed.map((x) => `${NAME[x.club].name} (${howTxt(x.how)})`).join("; ")]));
+    const blob = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv" });
+    const el = document.createElement("a"); el.href = URL.createObjectURL(blob); el.download = `official-draw-run-${run.n}.csv`;
+    document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(el.href), 1500);
+    const { d } = await api({ action: "logdownload", run: run.n });
+    if (d.ok) { const s = await api({ action: "status" }); if (s.d.ok) { off.log = s.d.log; $("logRows").innerHTML = off.log.map((l) => `<tr><td>${when(l.at)}</td><td>${esc(l.by)}</td><td>${esc(l.action)}</td><td>${esc(l.detail)}</td></tr>`).join(""); } }
+  }
 
   if (pass) load();
 })();

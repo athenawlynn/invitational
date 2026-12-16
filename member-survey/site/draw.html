@@ -99,7 +99,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
 </style>
 </head>
 <body>
-<div class="demo"><div class="in" id="banner"><b>Demo only.</b> These members are made up, and club spot counts are sample numbers except where noted.</div></div>
+<div class="demo"><div class="in" id="banner"><b>Practice only. Nothing here is saved.</b> These members are made up, and club spot counts are sample numbers except where noted. The official draw is run from the results page.</div></div>
 <header class="hero">
   <div class="in">
     <div class="eyebrow">Eastpointe 9-Hole Ladies · 2027 invitationals</div>
@@ -169,31 +169,14 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
 </main>
 <footer>Good friends · Great golf · Sweet memories</footer>
 
-<script>
-(() => {
+<script type="module">
+import { CLUBS, AREAS, hash, rng, runDraw as drawCore } from "./draw-core.js";
+{
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // Clubs with a firm 2027 date. Area: 0 = Palm Beach Gardens, 1 = Jupiter, 2 = Stuart / Palm City.
-  const CLUBS = [
-    { id: "JL", name: "Jonathan's Landing", date: "Jan 20", area: 1, spots: 4, alts: 2, pop: 5 },
-    { id: "FR", name: "Frenchman's Reserve", date: "Jan 21", area: 0, spots: 4, alts: 2, pop: 9 },
-    { id: "PL", name: "Piper's Landing", date: "Jan 27", area: 2, spots: 4, alts: 2, pop: 4 },
-    { id: "HR", name: "Harbour Ridge", date: "Feb 2", area: 2, spots: 4, alts: 2, pop: 3 },
-    { id: "AC", name: "Admirals Cove", date: "Feb 10", area: 1, spots: 6, alts: 6, pop: 10, real: true },
-    { id: "WB", name: "Willoughby", date: "Feb 11", area: 2, spots: 4, alts: 2, pop: 3 },
-    { id: "JC", name: "Jupiter Country Club", date: "Feb 18", area: 1, spots: 5, alts: 3, pop: 6, real: true },
-    { id: "MO", name: "Monarch", date: "Feb 23", area: 2, spots: 4, alts: 2, pop: 2 },
-    { id: "MS", name: "Mariner Sands", date: "Mar 2", area: 2, spots: 4, alts: 2, pop: 2 },
-    { id: "PG", name: "PGA National", date: "Mar 18", area: 0, spots: 4, alts: 2, pop: 5 },
-    { id: "BI", name: "Ballen Isles", date: "Apr 8", area: 0, spots: 4, alts: 2, pop: 4 }
-  ];
-  const AREAS = ["Palm Beach Gardens only", "Up to Jupiter", "Up to Stuart and Palm City"];
   const byId = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
 
-  // Seeded random numbers, so a draw code always gives the same order.
-  const hash = (s) => { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return h >>> 0; };
-  const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const pickW = (r, items, w) => { let t = items.reduce((a, x) => a + w(x), 0) * r(); for (const x of items) { t -= w(x); if (t <= 0) return x; } return items[items.length - 1]; };
 
   // Made-up sample members (fixed, independent of the draw code).
@@ -221,48 +204,12 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   if (location.hash === "#real") { try { REAL = JSON.parse(sessionStorage.getItem("qb-real-members") || "null"); } catch {} }
   const MEMBERS = REAL && REAL.length ? REAL : SAMPLE;
   if (MEMBERS === REAL) {
-    document.getElementById("banner").innerHTML = `<b>Real responses: ${REAL.length} ${REAL.length === 1 ? "member" : "members"}.</b> Club spot counts are sample numbers except where noted. <a href="admin.html">Back to responses</a>`;
+    document.getElementById("banner").innerHTML = `<b>Practice run on real responses: ${REAL.length} ${REAL.length === 1 ? "member" : "members"}. Nothing here is saved.</b> Club spot counts are sample numbers except where noted. <a href="admin.html">Back to responses</a>`;
     document.getElementById("banner").classList.add("real");
   }
 
-  /* ---------- the draw ---------- */
-  function runDraw(code, opts) {
-    const r = rng(hash(code));
-    const group = (m) => (m.home === "Yes" ? 0 : 1); // home-event players first
-    // Random order within each priority group.
-    const shuffled = MEMBERS.map((m) => ({ m, k: r() })).sort((a, b) => a.k - b.k).map((x) => x.m);
-    const order = [0, 1].map((g) => shuffled.filter((m) => group(m) === g));
-    const drawNo = new Map(); order.flat().forEach((m, i) => drawNo.set(m, i + 1));
-    const left = Object.fromEntries(CLUBS.map((c) => [c.id, c.spots]));
-    const got = new Map(MEMBERS.map((m) => [m, []])); // [{club, how}]
-    const roster = Object.fromEntries(CLUBS.map((c) => [c.id, []]));
-    const place = (m, id, how) => { got.get(m).push({ club: id, how }); roster[id].push({ m, how }); left[id]--; };
-    const maxWant = Math.max(...MEMBERS.map((m) => m.want));
-    for (let round = 1; round <= maxWant; round++) {
-      // Snake order: reverse within each group on even rounds; groups keep their priority.
-      const rounds = order.map((g, gi) => (round % 2 ? g : [...g].reverse()));
-      for (const m of rounds.flat()) {
-        if (got.get(m).length >= m.want || got.get(m).length >= round) continue;
-        const mine = got.get(m).map((x) => x.club);
-        const i = m.ranks.findIndex((id) => left[id] > 0 && !mine.includes(id));
-        if (i >= 0) place(m, m.ranks[i], i + 1);
-      }
-    }
-    // Leftover spots: members who'll take an alternate club in their drive area.
-    let moved = true;
-    while (moved) {
-      moved = false;
-      for (const m of order.flat()) {
-        if (m.alt === "No" || got.get(m).length >= m.want) continue;
-        const mine = got.get(m).map((x) => x.club);
-        const c = CLUBS.find((c) => left[c.id] > 0 && c.area <= m.area && !mine.includes(c.id));
-        if (c) { place(m, c.id, m.alt === "Maybe" ? "check" : "alt"); moved = true; }
-      }
-    }
-    // Alternates: everyone who ranked the club but isn't in, in draw order.
-    const alternates = Object.fromEntries(CLUBS.map((c) => [c.id, order.flat().filter((m) => m.ranks.includes(c.id) && !got.get(m).some((x) => x.club === c.id))]));
-    return { order: order.flat(), drawNo, got, roster, left, alternates, group };
-  }
+  /* ---------- the draw (rules live in draw-core.js) ---------- */
+  const runDraw = (code) => drawCore(MEMBERS, CLUBS, code);
 
   /* ---------- page ---------- */
   $("spotRows").innerHTML = CLUBS.map((c) => `<tr><td><b>${esc(c.name)}</b>${c.real ? ' <span class="pill p3">from club sheet</span>' : ""}</td><td>${c.date}</td>
@@ -282,7 +229,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
     document.querySelectorAll("[data-alts]").forEach((i) => (byId[i.dataset.alts].alts = Math.max(0, +i.value || 0)));
     const code = ($("code").value.trim() || "QB-2027").toUpperCase();
     $("code").value = code;
-    const res = runDraw(code, {});
+    const res = runDraw(code);
     last = { res, code };
 
     const want = MEMBERS.reduce((a, m) => a + m.want, 0);
@@ -351,7 +298,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   });
 
   draw();
-})();
+}
 </script>
 <script src="bees.js"></script>
 </body>

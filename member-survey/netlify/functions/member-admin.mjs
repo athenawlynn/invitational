@@ -19,6 +19,7 @@ export default async (req) => {
   const store = getStore({ name: "member-responses", consistency: "strong" });
   const { blobs } = await store.list();
   const records = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter(Boolean);
+  records.sort((a, b) => a.num.localeCompare(b.num)); // same order as the official draw
   const responses = records.map((r) => ({ answers: r.answers, updated: r.updated }));
   return Response.json(
     { ok: true, responses },
