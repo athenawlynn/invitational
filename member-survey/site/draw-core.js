@@ -31,8 +31,8 @@ export const toMember = (a) => ({
 // members: [{name, home, ranks, area, want, alt}]; clubs: [{id, area, spots, alts}].
 export function runDraw(members, clubs, code) {
   const r = rng(hash(code));
-  const group = (m) => (m.home === "Yes" ? 0 : 1); // Queen Bee players first, everyone else after
-  // Random order within each priority group.
+  const group = () => 0; // No priority: everyone is in one random order (committee decision, Dec 2026)
+  // One random order for everyone.
   const shuffled = members.map((m) => ({ m, k: r() })).sort((a, b) => a.k - b.k).map((x) => x.m);
   const order = [0, 1].map((g) => shuffled.filter((m) => group(m) === g));
   const drawNo = new Map(); order.flat().forEach((m, i) => drawNo.set(m, i + 1));
@@ -42,7 +42,7 @@ export function runDraw(members, clubs, code) {
   const place = (m, id, how) => { got.get(m).push({ club: id, how }); roster[id].push({ m, how }); left[id]--; };
   const maxWant = Math.max(0, ...members.map((m) => m.want));
   for (let round = 1; round <= maxWant; round++) {
-    // Snake order: reverse within each group on even rounds; groups keep their priority.
+    // Snake order: reverse on even rounds, so nobody is always last.
     const rounds = order.map((g) => (round % 2 ? g : [...g].reverse()));
     for (const m of rounds.flat()) {
       if (got.get(m).length >= m.want || got.get(m).length >= round) continue;

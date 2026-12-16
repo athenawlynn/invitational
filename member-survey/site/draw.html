@@ -113,8 +113,8 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
     <h2>How the draw works</h2>
     <ol class="steps">
       <li><b>All clubs are drawn at once,</b> in a single draw that places every spot and alternate.</li>
-      <li><b>Queen Bee players first.</b> Members playing in the Queen Bee Invitational are placed before everyone else. Members not playing go to the bottom of the list.</li>
-      <li><b>Random order within each group,</b> set by the draw code.</li>
+      <li><b>No priority.</b> Every member has the same chance, whether or not she plays in the Queen Bee.</li>
+      <li><b>Random order,</b> set by the draw code.</li>
       <li><b>Everyone gets one before anyone gets two.</b> Each member gets her highest-ranked club with a spot open.</li>
       <li><b>Later rounds run in reverse order,</b> so nobody is always last.</li>
       <li><b>Open spots go to members who'll take an alternate club</b> within their drive area.</li>
@@ -138,7 +138,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
       <div style="display:grid;gap:14px;align-content:start">
         <div>
           <label for="code"><b>Draw code</b></label>
-          <p class="help" style="margin:2px 0 8px">The code sets the random order within each group. The same code always gives exactly the same result, so anyone can re-run it and check. For the real draw, we'd pick one code together, for example at a committee meeting, and publish it with the results. "New code" shows what a different random order would look like.</p>
+          <p class="help" style="margin:2px 0 8px">The code sets the random order. The same code always gives exactly the same result, so anyone can re-run it and check. For the real draw, we'd pick one code together, for example at a committee meeting, and publish it with the results. "New code" shows what a different random order would look like.</p>
           <div class="codebox"><input type="text" id="code" maxlength="12"><button class="btn ghost" type="button" id="newCode">New code</button></div>
         </div>
         <div class="row"><button class="btn" type="button" id="run">Run draw</button><button class="btn ghost" type="button" id="csv">Download results (CSV)</button></div>
