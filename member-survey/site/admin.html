@@ -205,10 +205,10 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
 
   /* ---------- official draw ---------- */
   const DEF = [
-    ["JL", "Jonathan's Landing", "Jan 20", 4, 2], ["FR", "Frenchman's Reserve", "Jan 21", 4, 2], ["PL", "Piper's Landing", "Jan 27", 4, 2],
-    ["HR", "Harbour Ridge", "Feb 2", 4, 2], ["AC", "Admirals Cove", "Feb 10", 6, 6, true], ["WB", "Willoughby", "Feb 11", 4, 2],
+    ["JL", "Jonathan's Landing", "Jan 20", 4, 2], ["FR", "Frenchman's Reserve", "Jan 21", 6, 2, true], ["PL", "Piper's Landing", "Jan 27", 4, 2],
+    ["HR", "Harbour Ridge", "Feb 2", 4, 4, true], ["AC", "Admirals Cove", "Feb 10", 6, 6, true], ["WB", "Willoughby", "Feb 11", 4, 2],
     ["JC", "Jupiter Country Club", "Feb 18", 5, 3, true], ["MO", "Monarch", "Feb 23", 4, 2], ["MS", "Mariner Sands", "Mar 2", 4, 2],
-    ["PG", "PGA National", "Mar 18", 4, 2], ["BI", "Ballen Isles", "Apr 8", 4, 2]
+    ["PG", "PGA National", "Mar 18", 8, 3], ["BI", "Ballen Isles", "Apr 8", 6, 3, true]
   ].map(([id, name, date, spots, alts, confirmed]) => ({ id, name, date, spots, alts, confirmed: !!confirmed }));
   const NAME = Object.fromEntries(DEF.map((c) => [c.id, c]));
   const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");

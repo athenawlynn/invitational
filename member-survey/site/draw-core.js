@@ -5,16 +5,16 @@
 // spots/alts are defaults; "real" marks numbers confirmed by the club. pop only shapes the demo's sample members.
 export const CLUBS = [
   { id: "JL", name: "Jonathan's Landing", date: "Jan 20", area: 1, spots: 4, alts: 2, pop: 5 },
-  { id: "FR", name: "Frenchman's Reserve", date: "Jan 21", area: 0, spots: 4, alts: 2, pop: 9 },
+  { id: "FR", name: "Frenchman's Reserve", date: "Jan 21", area: 0, spots: 6, alts: 2, pop: 9, real: true },
   { id: "PL", name: "Piper's Landing", date: "Jan 27", area: 2, spots: 4, alts: 2, pop: 4 },
-  { id: "HR", name: "Harbour Ridge", date: "Feb 2", area: 2, spots: 4, alts: 2, pop: 3 },
+  { id: "HR", name: "Harbour Ridge", date: "Feb 2", area: 2, spots: 4, alts: 4, pop: 3, real: true },
   { id: "AC", name: "Admirals Cove", date: "Feb 10", area: 1, spots: 6, alts: 6, pop: 10, real: true },
   { id: "WB", name: "Willoughby", date: "Feb 11", area: 2, spots: 4, alts: 2, pop: 3 },
   { id: "JC", name: "Jupiter Country Club", date: "Feb 18", area: 1, spots: 5, alts: 3, pop: 6, real: true },
   { id: "MO", name: "Monarch", date: "Feb 23", area: 2, spots: 4, alts: 2, pop: 2 },
   { id: "MS", name: "Mariner Sands", date: "Mar 2", area: 2, spots: 4, alts: 2, pop: 2 },
-  { id: "PG", name: "PGA National", date: "Mar 18", area: 0, spots: 4, alts: 2, pop: 5 },
-  { id: "BI", name: "Ballen Isles", date: "Apr 8", area: 0, spots: 4, alts: 2, pop: 4 }
+  { id: "PG", name: "PGA National", date: "Mar 18", area: 0, spots: 8, alts: 3, pop: 5 },
+  { id: "BI", name: "Ballen Isles", date: "Apr 8", area: 0, spots: 6, alts: 3, pop: 4, real: true }
 ];
 export const AREAS = ["Palm Beach Gardens only", "Up to Jupiter", "Up to Stuart and Palm City"];
 
