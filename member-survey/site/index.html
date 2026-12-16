@@ -27,7 +27,13 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;text-wrap:balance;margin:0}
 .muted{color:var(--muted)}
 :focus-visible{outline:3px solid var(--honey);outline-offset:2px}
 
-.hero{background:var(--sage-soft);text-align:center;padding-block:calc(env(safe-area-inset-top,0px) + 40px) 34px}
+.hero{background:linear-gradient(180deg,var(--sage-soft) 0%,#f7f3e6 70%);text-align:center;padding-block:calc(env(safe-area-inset-top,0px) + 40px) 0;position:relative;overflow:hidden}
+.hero .in{position:relative;z-index:2}
+/* Artwork from the Queen Bee flyer: beehives either side, the course along the bottom. */
+.hive{position:absolute;z-index:1;top:44px;width:clamp(120px,15vw,190px);height:auto;pointer-events:none}
+.hive.l{left:max(12px,calc(50% - 600px))}.hive.r{right:max(12px,calc(50% - 600px))}
+@media (max-width:860px){.hive{display:none}}
+.course{height:clamp(84px,13vw,160px);margin-top:26px;background:url(img/course.jpg) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%);mask-image:linear-gradient(180deg,transparent 0,#000 45%)}
 .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.04;margin:6px 0 8px}
 .hero h1 em{color:var(--sage)}
 .hero p{margin:0 auto;max-width:56ch;color:var(--muted)}
@@ -129,6 +135,9 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
     <p>Tell us which other clubs' invitationals you'd most like to play in.</p>
     <p class="deadline" id="deadline">Please respond by <b>Wednesday, December 23, 2026</b></p>
   </div>
+  <img class="hive l" src="img/hive-l.png" alt="" aria-hidden="true">
+  <img class="hive r" src="img/hive-r.png" alt="" aria-hidden="true">
+  <div class="course" aria-hidden="true"></div>
 </header>
 
 <main class="in">
