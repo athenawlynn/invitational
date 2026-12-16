@@ -28,6 +28,10 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;text-wrap:balance;margin:0}
 :focus-visible{outline:3px solid var(--honey);outline-offset:2px}
 
 .hero{background:linear-gradient(180deg,var(--sage-soft) 0%,#f7f3e6 70%);text-align:center;padding-block:calc(env(safe-area-inset-top,0px) + 40px) 0;position:relative;overflow:hidden}
+.crown{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 6px}
+.crown::before,.crown::after{content:"";width:clamp(48px,12vw,110px);height:1.5px;background:linear-gradient(90deg,transparent,#c9962e);margin-top:22px}
+.crown::after{background:linear-gradient(90deg,#c9962e,transparent)}
+.crown svg{filter:drop-shadow(0 2px 3px rgba(110,70,10,.25))}
 .hero .in{position:relative;z-index:2}
 /* Artwork from the Queen Bee flyer: beehives either side, the course along the bottom. */
 .hive{position:absolute;z-index:1;top:44px;width:clamp(120px,15vw,190px);height:auto;pointer-events:none}
@@ -131,7 +135,24 @@ footer::after{background:linear-gradient(90deg,#d4af5a,transparent)}
 <body>
 <header class="hero">
   <div class="in">
-    <svg class="vine" width="140" height="24" viewBox="0 0 140 24" aria-hidden="true"><path d="M2 12h136" stroke="currentColor" stroke-width="1.2" fill="none"/><g fill="currentColor"><ellipse cx="36" cy="6" rx="7" ry="3.2" transform="rotate(-25 36 6)"/><ellipse cx="52" cy="18" rx="7" ry="3.2" transform="rotate(25 52 18)"/><ellipse cx="88" cy="6" rx="7" ry="3.2" transform="rotate(25 88 6)"/><ellipse cx="104" cy="18" rx="7" ry="3.2" transform="rotate(-25 104 18)"/></g><circle cx="70" cy="12" r="6" fill="#e5a823"/></svg>
+    <div class="crown" aria-hidden="true">
+      <svg width="78" height="58" viewBox="0 0 78 58">
+        <defs>
+          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".5" stop-color="#d9a93a"/><stop offset="1" stop-color="#a8741c"/></linearGradient>
+          <linearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c262"/><stop offset="1" stop-color="#9c6a17"/></linearGradient>
+        </defs>
+        <path d="M8 40 L4 16 L22 28 L39 8 L56 28 L74 16 L70 40 Z" fill="url(#gold)" stroke="#8a5d14" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="4" cy="14" r="3.6" fill="url(#gold)" stroke="#8a5d14" stroke-width="1"/>
+        <circle cx="74" cy="14" r="3.6" fill="url(#gold)" stroke="#8a5d14" stroke-width="1"/>
+        <path d="M39 1 C42 4 42 6 39 8 C36 6 36 4 39 1 Z" fill="url(#gold)" stroke="#8a5d14" stroke-width="1"/>
+        <circle cx="22" cy="26" r="2.2" fill="#fff6d8"/><circle cx="56" cy="26" r="2.2" fill="#fff6d8"/>
+        <rect x="7" y="40" width="64" height="11" rx="3" fill="url(#goldBand)" stroke="#8a5d14" stroke-width="1.2"/>
+        <ellipse cx="39" cy="45.5" rx="4.2" ry="3.4" fill="#7a1240" stroke="#4a0626" stroke-width=".8"/>
+        <circle cx="24" cy="45.5" r="2.3" fill="#7a1240"/><circle cx="54" cy="45.5" r="2.3" fill="#7a1240"/>
+        <circle cx="14" cy="45.5" r="1.5" fill="#fff6d8"/><circle cx="64" cy="45.5" r="1.5" fill="#fff6d8"/>
+        <path d="M37.6 43.8 a1.4 1 0 0 1 2 0" stroke="#e7a3c4" stroke-width=".8" fill="none"/>
+      </svg>
+    </div>
     <img class="logo" src="logo.jpg" alt="Eastpointe Country Club, est. 1974" width="120" height="120">
     <div class="eyebrow">Eastpointe 9-Hole Ladies · 2027 season</div>
     <h1>Invitational <em>Preferences</em></h1>
