@@ -313,7 +313,7 @@ footer .ft2{font:500 clamp(13px,1.6vw,15px)/1.4 var(--f-body);letter-spacing:.08
   $("rankCount").addEventListener("change", () => renderRanks());
   renderRanks([]);
 
-  const val = (n) => document.querySelector(`input[name="${n}"]:checked`)?.value || "";
+  const val = (n) => { const el = document.querySelector(`input[name="${n}"]:checked`); return el ? el.value : ""; };
   const setVal = (n, v) => { const el = document.querySelector(`input[name="${n}"][value="${v}"]`); if (el) el.checked = true; };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = () => { const d = $("num").value.replace(/\D/g, ""); return d && d.length < 5 ? d.padStart(5, "0") : d; };
