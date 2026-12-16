@@ -4,7 +4,7 @@ import { GOLF } from "../../private/data.mjs";
 
 // Survey closes at the end of Wednesday, December 23, 2026 (Eastern time).
 const CLOSES = Date.parse("2026-12-24T05:00:00Z");
-const CLUBS = ["JL", "FR", "AC", "WB", "JC", "MO", "MS", "PG", "BI", "HR"];
+const CLUBS = ["JL", "FR", "PL", "HR", "AC", "WB", "JC", "MO", "MS", "PG", "BI"];
 const pick = (v, list) => (list.includes(v) ? v : "");
 const text = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 // Member numbers are 5 digits; accept them typed without leading zeros.

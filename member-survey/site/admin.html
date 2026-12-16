@@ -109,7 +109,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const CLUB = { JL: "Jonathan's Landing", FR: "Frenchman's Reserve", AC: "Admirals Cove", WB: "Willoughby", JC: "Jupiter Country Club", MO: "Monarch", MS: "Mariner Sands", PG: "PGA National", BI: "Ballen Isles", HR: "Harbour Ridge" };
+  const CLUB = { JL: "Jonathan's Landing", FR: "Frenchman's Reserve", PL: "Piper's Landing", AC: "Admirals Cove", WB: "Willoughby", JC: "Jupiter Country Club", MO: "Monarch", MS: "Mariner Sands", PG: "PGA National", BI: "Ballen Isles", HR: "Harbour Ridge" };
   const DRIVE = ["Palm Beach Gardens", "Jupiter", "Stuart & Palm City"];
   const HOME = { Yes: "Yes", No: "Not this year" };
   const ALT = { Yes: "Yes", Maybe: "Check first", No: "No" };

@@ -186,7 +186,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
 
       <article class="cat">
         <h2><span class="qnum">4</span>In order of preference, rank the 2027 invitationals you would like to attend.<span class="req">Required</span></h2>
-        <p class="hint">Rank as many or as few as you like. Only rank clubs you'd really go to.</p>
+        <p class="hint">Rank as many as you like: your top 3, your top 4, or all of them. Only rank clubs you'd really go to.</p>
         <label class="fld rankcount" for="rankCount">How many clubs would you like to rank?
           <select id="rankCount"></select>
         </label>
@@ -199,7 +199,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
         <div class="choices" role="radiogroup" aria-label="Drive time">
           <label class="choice"><input type="radio" name="drive" value="0"><span class="dot"></span><span>Palm Beach Gardens only <small>About 15 minutes · Frenchman's Reserve, PGA National, Ballen Isles</small></span></label>
           <label class="choice"><input type="radio" name="drive" value="1"><span class="dot"></span><span>Up to Jupiter <small>About 25 minutes · adds Jonathan's Landing, Admirals Cove, Jupiter Country Club</small></span></label>
-          <label class="choice"><input type="radio" name="drive" value="2"><span class="dot"></span><span>Up to Stuart and Palm City <small>About 45 minutes · adds Willoughby, Mariner Sands, Monarch, Harbour Ridge</small></span></label>
+          <label class="choice"><input type="radio" name="drive" value="2"><span class="dot"></span><span>Up to Stuart and Palm City <small>About 45 minutes · adds Piper's Landing, Harbour Ridge, Willoughby, Monarch, Mariner Sands</small></span></label>
         </div>
       </article>
 
@@ -241,15 +241,16 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   // Clubs hosting a 2027 invitational with a firm date, from Lynnie's 2027 club spreadsheet (Nov 22 draft).
   const CLUBS = [
     { id: "JL", club: "Jonathan's Landing", town: "Jupiter", q: "Jonathan's Landing Golf Club, Jupiter, FL", date: "Wed, Jan 20", theme: "", time: "9:30 start · Old Trail Medal Course", cost: "" },
-    { id: "FR", club: "Frenchman's Reserve", town: "Palm Beach Gardens", q: "Frenchman's Reserve Country Club, Palm Beach Gardens, FL", date: "Thu, Jan 21", theme: "Peace, Love and Golf", icon: "☮️", time: "", cost: "" },
+    { id: "FR", club: "Frenchman's Reserve", town: "Palm Beach Gardens", q: "Frenchman's Reserve Country Club, Palm Beach Gardens, FL", date: "Thu, Jan 21", theme: "Peace, Love and Golf", icon: "☮️", time: "", cost: "$100" },
+    { id: "PL", club: "Piper's Landing", town: "Palm City", q: "Piper's Landing Yacht & Country Club, Palm City, FL", date: "Wed, Jan 27", theme: "Margaritaville", icon: "🍹", time: "", cost: "$85" },
+    { id: "HR", club: "Harbour Ridge Yacht & Country Club", town: "Palm City", q: "Harbour Ridge Yacht & Country Club, Palm City, FL", date: "Tue, Feb 2", theme: "", time: "", cost: "" },
     { id: "AC", club: "Admirals Cove", town: "Jupiter", q: "Admirals Cove, Jupiter, FL", date: "Wed, Feb 10", theme: "Galentine's", icon: "💕", time: "8:00 breakfast · 9:30 start", cost: "$125" },
     { id: "WB", club: "Willoughby", town: "Stuart", q: "Willoughby Golf Club, Stuart, FL", date: "Thu, Feb 11", theme: "Paris, The City of Love", icon: "🗼", time: "9:00 breakfast · 10:00 start", cost: "" },
-    { id: "JC", club: "Jupiter Country Club", town: "Jupiter", q: "Jupiter Country Club, Jupiter, FL", date: "Thu, Feb 18", theme: "Cowgirl Classic", icon: "🤠", time: "9:00 breakfast · 9:30 shotgun", cost: "" },
+    { id: "JC", club: "Jupiter Country Club", town: "Jupiter", q: "Jupiter Country Club, Jupiter, FL", date: "Thu, Feb 18", theme: "Cowgirl Classic", icon: "🤠", time: "9:00 breakfast · 9:30 shotgun", cost: "$120" },
     { id: "MO", club: "Monarch", town: "Palm City", q: "Monarch Country Club, Palm City, FL", date: "Tue, Feb 23", theme: "", time: "", cost: "" },
     { id: "MS", club: "Mariner Sands", town: "Stuart", q: "Mariner Sands Country Club, Stuart, FL", date: "Tue, Mar 2", theme: "Mama Tee-a", icon: "🪩", time: "11:30 lunch · 1:00 shotgun", cost: "" },
-    { id: "PG", club: "PGA National", town: "Palm Beach Gardens", q: "PGA National Resort, Palm Beach Gardens, FL", date: "Thu, Mar 18", theme: "Let's Get Physical", icon: "🤸‍♀️", time: "12:30 registration · 1:30 start", cost: "$140" },
-    { id: "BI", club: "Ballen Isles", town: "Palm Beach Gardens", q: "BallenIsles Country Club, Palm Beach Gardens, FL", date: "Thu, Apr 8", theme: "", time: "Breakfast 8:00 · 9:00 start", cost: "" },
-    { id: "HR", club: "Harbour Ridge Yacht & Country Club", town: "Palm City", q: "Harbour Ridge Yacht & Country Club, Palm City, FL", date: "Date to come", theme: "", time: "", cost: "" }
+    { id: "PG", club: "PGA National", town: "Palm Beach Gardens", q: "PGA National Resort, Palm Beach Gardens, FL", date: "Thu, Mar 18", theme: "Let's Get Physical", icon: "🤸‍♀️", time: "12:30 registration · 1:30 start", cost: "$135" },
+    { id: "BI", club: "Ballen Isles", town: "Palm Beach Gardens", q: "BallenIsles Country Club, Palm Beach Gardens, FL", date: "Thu, Apr 8", theme: "", time: "Breakfast 8:00 · 9:00 start", cost: "$125" }
   ];
   const ORIGIN = "Eastpointe Country Club, Palm Beach Gardens, FL";
   const mapUrl = (c) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(ORIGIN) + "&destination=" + encodeURIComponent(c.q) + "&travelmode=driving";
@@ -259,7 +260,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   // Rankings: members choose how many clubs to rank (1 to all), then pick them in order.
   const ORD = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
   let sels = [];
-  $("rankCount").innerHTML = CLUBS.map((_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+  $("rankCount").innerHTML = CLUBS.map((_, i) => `<option value="${i + 1}">${i + 1 === CLUBS.length ? `All ${CLUBS.length}` : i + 1}</option>`).join("");
   $("rankCount").value = "3";
   function renderRanks(keep) {
     const n = +$("rankCount").value, prev = keep || sels.map((s) => s.value);
