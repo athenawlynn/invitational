@@ -112,8 +112,9 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   <article class="cat">
     <h2>How the draw works</h2>
     <ol class="steps">
-      <li><b>All clubs are drawn at once.</b> Everyone who ranked a club is in the draw for it, and every member has the same chance.</li>
-      <li><b>Random order,</b> set by the draw code.</li>
+      <li><b>All clubs are drawn at once,</b> in a single draw that places every spot and alternate.</li>
+      <li><b>Queen Bee players first.</b> Members playing in the Queen Bee Invitational are placed before everyone else. Members not playing go to the bottom of the list.</li>
+      <li><b>Random order within each group,</b> set by the draw code.</li>
       <li><b>Everyone gets one before anyone gets two.</b> Each member gets her highest-ranked club with a spot open.</li>
       <li><b>Later rounds run in reverse order,</b> so nobody is always last.</li>
       <li><b>Open spots go to members who'll take an alternate club</b> within their drive area.</li>
@@ -137,7 +138,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
       <div style="display:grid;gap:14px;align-content:start">
         <div>
           <label for="code"><b>Draw code</b></label>
-          <p class="help" style="margin:2px 0 8px">The code sets the random order. The same code always gives exactly the same result, so anyone can re-run it and check. For the real draw, we'd pick one code together, for example at a committee meeting, and publish it with the results. "New code" shows what a different random order would look like.</p>
+          <p class="help" style="margin:2px 0 8px">The code sets the random order within each group. The same code always gives exactly the same result, so anyone can re-run it and check. For the real draw, we'd pick one code together, for example at a committee meeting, and publish it with the results. "New code" shows what a different random order would look like.</p>
           <div class="codebox"><input type="text" id="code" maxlength="12"><button class="btn ghost" type="button" id="newCode">New code</button></div>
         </div>
         <div class="row"><button class="btn" type="button" id="run">Run draw</button><button class="btn ghost" type="button" id="csv">Download results (CSV)</button></div>
@@ -227,8 +228,8 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   /* ---------- the draw ---------- */
   function runDraw(code, opts) {
     const r = rng(hash(code));
-    const group = () => 0; // one group: no priority for any member
-    // One random order for everyone.
+    const group = (m) => (m.home === "Yes" ? 0 : 1); // home-event players first
+    // Random order within each priority group.
     const shuffled = MEMBERS.map((m) => ({ m, k: r() })).sort((a, b) => a.k - b.k).map((x) => x.m);
     const order = [0, 1].map((g) => shuffled.filter((m) => group(m) === g));
     const drawNo = new Map(); order.flat().forEach((m, i) => drawNo.set(m, i + 1));
@@ -238,7 +239,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
     const place = (m, id, how) => { got.get(m).push({ club: id, how }); roster[id].push({ m, how }); left[id]--; };
     const maxWant = Math.max(...MEMBERS.map((m) => m.want));
     for (let round = 1; round <= maxWant; round++) {
-      // Snake order: reverse on even rounds.
+      // Snake order: reverse within each group on even rounds; groups keep their priority.
       const rounds = order.map((g, gi) => (round % 2 ? g : [...g].reverse()));
       for (const m of rounds.flat()) {
         if (got.get(m).length >= m.want || got.get(m).length >= round) continue;
