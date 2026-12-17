@@ -308,7 +308,8 @@ footer .ft2{font:500 clamp(13px,1.6vw,15px)/1.4 var(--f-body);letter-spacing:.08
   // Hide a club in the other lists once it's picked.
   function syncRanks() {
     const picked = sels.map((s) => s.value);
-    sels.forEach((s, i) => [...s.options].forEach((o) => { o.hidden = !!o.value && picked.includes(o.value) && picked[i] !== o.value; }));
+    // Hide clubs already picked in another choice. Safari ignores hidden options, so also grey them out.
+    sels.forEach((s, i) => [...s.options].forEach((o) => { const taken = !!o.value && picked.includes(o.value) && picked[i] !== o.value; o.hidden = taken; o.disabled = taken; }));
   }
   $("rankCount").addEventListener("change", () => renderRanks());
   renderRanks([]);
@@ -367,6 +368,8 @@ footer .ft2{font:500 clamp(13px,1.6vw,15px)/1.4 var(--f-body);letter-spacing:.08
     if (!$("first").value.trim() || !$("last").value.trim()) missing.push("your first and last name");
     if (!val("home")) missing.push("the home invitational (question 2)");
     if (sels.some((s) => !s.value)) missing.push(`a club for each of your ${sels.length} choices in question 4, or fewer clubs to rank`);
+    const vals = sels.map((s) => s.value).filter(Boolean), dup = vals.find((v, i) => vals.indexOf(v) !== i);
+    if (dup) { $("err").textContent = `In question 4 you chose ${CLUBS.find((c) => c.id === dup).club} more than once. Please pick a different club for each choice.`; $("err").hidden = false; sels.find((s, i) => s.value === dup && vals.indexOf(dup) !== i).focus(); return; }
     if (missing.length) { $("err").textContent = "Please add " + missing.join(", ") + "."; $("err").hidden = false; return; }
     if (verified !== num() && !(await findMe())) { $("err").textContent = "Please check your member number in question 1."; $("err").hidden = false; $("num").focus(); return; }
     $("err").hidden = true;
@@ -375,6 +378,7 @@ footer .ft2{font:500 clamp(13px,1.6vw,15px)/1.4 var(--f-body);letter-spacing:.08
     try {
       const { status, data } = await api({ action: "save", num: num(), answers });
       if (status === 403 && data.error === "closed") { $("err").textContent = "Sorry, the survey closed on Wednesday, December 23, 2026."; $("err").hidden = false; return; }
+      if (status === 400) { $("err").textContent = "Some answers need another look. Please check each question and press Submit again."; $("err").hidden = false; return; }
       if (!data.ok) throw new Error(status);
     } catch {
       $("err").textContent = "Your answers didn't save. Please check your connection and press Submit again."; $("err").hidden = false; return;
